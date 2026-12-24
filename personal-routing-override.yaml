@@ -1,4 +1,5 @@
-# Mihomo Party 个人覆写 · 全手动
+# Clash Verge Rev 个人覆写 · 全手动
+# 策略组图标来自 Qure Color（https://github.com/Koolson/Qure）。
 # 在「规则」模式下使用。保留原订阅的节点、DNS、TUN 和端口设置。
 # 未保存选择时，select 使用首项。先到「节点选择」中手动选好常用节点。
 # 各服务可以单独改用 DIRECT 或地区组。选择同一地区的服务共用该地区的手选节点。
@@ -6,89 +7,107 @@
 proxy-groups:
   # 「手动选择」和下文引用的「节点选择」共用这一个入口，列出订阅中的所有节点。
   - name: 节点选择
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Rocket.png'
     type: select
     include-all: true
     empty-fallback: REJECT
 
   # 10 个服务组按个人框架排序。修改显示顺序不会改变下方 rules 的匹配优先级。
   - name: Bing
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Copilot.png'
     type: select
     proxies: [DIRECT, 节点选择, 香港节点, 日本节点, 美国节点, 新加坡节点, 韩国节点, 台湾节点]
 
   - name: OneDrive
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/OneDrive.png'
     type: select
     proxies: [DIRECT, 节点选择, 香港节点, 日本节点, 美国节点, 新加坡节点, 韩国节点, 台湾节点]
 
   - name: Microsoft
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png'
     type: select
     proxies: [DIRECT, 节点选择, 香港节点, 日本节点, 美国节点, 新加坡节点, 韩国节点, 台湾节点]
 
   - name: SteamCN
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Download.png'
     type: select
     proxies: [DIRECT, 节点选择, 香港节点, 日本节点, 美国节点, 新加坡节点, 韩国节点, 台湾节点]
 
   - name: Apple
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png'
     type: select
     proxies: [DIRECT, 节点选择, 香港节点, 日本节点, 美国节点, 新加坡节点, 韩国节点, 台湾节点]
 
   - name: OpenAI
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ChatGPT.png'
     type: select
     proxies: [节点选择, DIRECT, 香港节点, 日本节点, 美国节点, 新加坡节点, 韩国节点, 台湾节点]
 
   - name: Gemini
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png'
     type: select
     proxies: [节点选择, DIRECT, 香港节点, 日本节点, 美国节点, 新加坡节点, 韩国节点, 台湾节点]
 
   - name: AI
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Bot.png'
     type: select
     proxies: [节点选择, DIRECT, 香港节点, 日本节点, 美国节点, 新加坡节点, 韩国节点, 台湾节点]
 
   - name: Google
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google.png'
     type: select
     proxies: [节点选择, DIRECT, 香港节点, 日本节点, 美国节点, 新加坡节点, 韩国节点, 台湾节点]
 
   - name: Steam
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Steam.png'
     type: select
     proxies: [节点选择, DIRECT, 香港节点, 日本节点, 美国节点, 新加坡节点, 韩国节点, 台湾节点]
 
   # 最终兜底仅保留两个选项。
   - name: Final
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png'
     type: select
     proxies: [节点选择, DIRECT]
 
   # 六个地区只按节点名分组，全部手选。地区为空时拒绝连接，防止意外直连。
   # 缩写可以紧跟数字，例如 JP01。若命名特殊，可调整 filter，或在总组中直接选节点。
   - name: 香港节点
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png'
     type: select
     include-all: true
     filter: '(?i)🇭🇰|香港|香江|港岛|港島|九龙|九龍|(?:沪|滬|深|广|廣|京)港|Hong[\s._-]*Kong|(?<![a-z])(?:HK|HKG)(?![a-z])'
     empty-fallback: REJECT
 
   - name: 日本节点
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png'
     type: select
     include-all: true
     filter: '(?i)🇯🇵|日本|东京|東京|大阪|埼玉|福冈|福岡|名古屋|(?:沪|滬|深|广|廣|京)日|Japan|Tokyo|Osaka|(?<![a-z])(?:JP|JPN|NRT|KIX|HND)(?![a-z])'
     empty-fallback: REJECT
 
   - name: 美国节点
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png'
     type: select
     include-all: true
     filter: '(?i)🇺🇸|美国|美國|美西|美东|美東|洛杉矶|洛杉磯|西雅图|西雅圖|圣何塞|聖何塞|硅谷|矽谷|纽约|紐約|旧金山|舊金山|芝加哥|达拉斯|達拉斯|United[\s._-]*States|Los[\s._-]*Angeles|Seattle|San[\s._-]*(?:Jose|Francisco)|New[\s._-]*York|(?<![a-z])(?:US|USA|LAX|SJC|SFO|NYC)(?![a-z])'
     empty-fallback: REJECT
 
   - name: 新加坡节点
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png'
     type: select
     include-all: true
     filter: '(?i)🇸🇬|新加坡|狮城|獅城|星加坡|Singapore|(?<![a-z])(?:SG|SGP|SIN)(?![a-z])'
     empty-fallback: REJECT
 
   - name: 韩国节点
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png'
     type: select
     include-all: true
     filter: '(?i)🇰🇷|韩国|韓國|首尔|首爾|釜山|仁川|Korea|Seoul|Busan|(?<![a-z])(?:KR|KOR|ICN)(?![a-z])'
     empty-fallback: REJECT
 
   - name: 台湾节点
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png'
     type: select
     include-all: true
     filter: '(?i)🇹🇼|[台臺][湾灣北中南]|新北|高雄|彰化|Taiwan|Taipei|(?<![a-z])(?:TW|TWN|TPE)(?![a-z])'

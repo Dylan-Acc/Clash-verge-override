@@ -19,6 +19,12 @@
 
 局域网优先直连。OpenAI、Gemini 优先于 AI，其他收录的 AI 服务包括 Claude 和 Copilot。Bing 和 OneDrive 优先于 Microsoft，SteamCN 优先于 Steam。未命中服务组的国内域名和国内 IP 直连，其余交给 Final。
 
+## 策略组图标
+
+18 个策略组使用 [Koolson 的 Qure Color 图标](https://github.com/Koolson/Qure)，通过 jsDelivr 加载。Bing 暂用 Copilot 图标，SteamCN 用下载箭头，OpenAI 用 ChatGPT 标志，Gemini 用彩色星芒，AI 用机器人。Copilot 的流量仍由 AI 组处理。
+
+更换图标时只需修改对应组的 `icon` 链接。图标加载失败不影响分流。
+
 ## 维护
 
 - 地区按节点名称匹配。若地区为空，支持 `empty-fallback` 的内核会使用 `REJECT`，可改用「节点选择」或调整对应的 `filter`。
