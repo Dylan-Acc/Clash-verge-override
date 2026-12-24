@@ -85,11 +85,12 @@ proxy-groups:
     filter: '(?i)🇯🇵|日本|东京|東京|大阪|埼玉|福冈|福岡|名古屋|(?:沪|滬|深|广|廣|京)日|Japan|Tokyo|Osaka|(?<![a-z])(?:JP|JPN|NRT|KIX|HND)(?![a-z])'
     empty-fallback: REJECT
 
+  # 美国和加拿大共用此手选组。CAN 也可指广州机场，仅匹配独立的 CAN 或 CAN 加编号。
   - name: 美国节点
     icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png'
     type: select
     include-all: true
-    filter: '(?i)🇺🇸|美国|美國|美西|美东|美東|洛杉矶|洛杉磯|西雅图|西雅圖|圣何塞|聖何塞|硅谷|矽谷|纽约|紐約|旧金山|舊金山|芝加哥|达拉斯|達拉斯|United[\s._-]*States|Los[\s._-]*Angeles|Seattle|San[\s._-]*(?:Jose|Francisco)|New[\s._-]*York|(?<![a-z])(?:US|USA|LAX|SJC|SFO|NYC)(?![a-z])'
+    filter: '(?i)🇺🇸|美国|美國|美西|美东|美東|洛杉矶|洛杉磯|西雅图|西雅圖|圣何塞|聖何塞|硅谷|矽谷|纽约|紐約|旧金山|舊金山|芝加哥|达拉斯|達拉斯|United[\s._-]*States|Los[\s._-]*Angeles|Seattle|San[\s._-]*(?:Jose|Francisco)|New[\s._-]*York|(?<![a-z])(?:US|USA|LAX|SJC|SFO|NYC|CA|YYZ|YVR|YUL|YOW|YYC|YEG)(?![a-z])|🇨🇦|加拿大|多伦多|多倫多|温哥华|溫哥華|蒙特利尔|蒙特利爾|蒙特婁|渥太华|渥太華|卡尔加里|卡爾加里|埃德蒙顿|埃德蒙頓|Canada|Toronto|Vancouver|Montr[eé]al|Ottawa|Calgary|Edmonton|^\s*CAN[\s._-]*\d*\s*$'
     empty-fallback: REJECT
 
   - name: 新加坡节点
