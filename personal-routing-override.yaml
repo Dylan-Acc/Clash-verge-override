@@ -1,5 +1,5 @@
 # Clash Verge Rev 个人覆写 · 全手动
-# 策略组图标来自 Qure Color（https://github.com/Koolson/Qure）。
+# 图标来自 Qure Color、Lobe Icons 和 lige47，来源链接见 README。
 # 在「规则」模式下使用。保留原订阅的节点、DNS、TUN 和端口设置。
 # 未保存选择时，select 使用首项。先到「节点选择」中手动选好常用节点。
 # 各服务可以单独改用 DIRECT 或地区组。选择同一地区的服务共用该地区的手选节点。
@@ -14,7 +14,7 @@ proxy-groups:
 
   # 10 个服务组按个人框架排序。修改显示顺序不会改变下方 rules 的匹配优先级。
   - name: Bing
-    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Copilot.png'
+    icon: 'https://testingcf.jsdelivr.net/gh/lobehub/lobe-icons@master/packages/static-png/light/bing-color.png'
     type: select
     proxies: [DIRECT, 节点选择, 香港节点, 日本节点, 美国节点, 新加坡节点, 韩国节点, 台湾节点]
 
@@ -29,7 +29,7 @@ proxy-groups:
     proxies: [DIRECT, 节点选择, 香港节点, 日本节点, 美国节点, 新加坡节点, 韩国节点, 台湾节点]
 
   - name: SteamCN
-    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Download.png'
+    icon: 'https://testingcf.jsdelivr.net/gh/lige47/lige_icon@main/icon/03CNSoft/steam(2).png'
     type: select
     proxies: [DIRECT, 节点选择, 香港节点, 日本节点, 美国节点, 新加坡节点, 韩国节点, 台湾节点]
 
@@ -44,7 +44,7 @@ proxy-groups:
     proxies: [节点选择, DIRECT, 香港节点, 日本节点, 美国节点, 新加坡节点, 韩国节点, 台湾节点]
 
   - name: Gemini
-    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png'
+    icon: 'https://testingcf.jsdelivr.net/gh/lobehub/lobe-icons@master/packages/static-png/light/gemini-color.png'
     type: select
     proxies: [节点选择, DIRECT, 香港节点, 日本节点, 美国节点, 新加坡节点, 韩国节点, 台湾节点]
 

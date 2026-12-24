@@ -21,7 +21,7 @@
 
 ## 策略组图标
 
-18 个策略组使用 [Koolson 的 Qure Color 图标](https://github.com/Koolson/Qure)，通过 jsDelivr 加载。Bing 暂用 Copilot 图标，SteamCN 用下载箭头，OpenAI 用 ChatGPT 标志，Gemini 用彩色星芒，AI 用机器人。Copilot 的流量仍由 AI 组处理。
+图标通过 jsDelivr 加载。Bing 和 Gemini 使用 [Lobe Icons](https://github.com/lobehub/lobe-icons) 的彩色品牌图标。SteamCN 使用 [lige47](https://github.com/lige47/lige_icon) 的蓝色方形 Steam 图标，方便和国际版 Steam 的圆形图标区分。国际版 Steam 和其余策略组使用 [Qure Color](https://github.com/Koolson/Qure)。
 
 更换图标时只需修改对应组的 `icon` 链接。图标加载失败不影响分流。
 
