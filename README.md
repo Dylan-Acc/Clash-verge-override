@@ -1,6 +1,6 @@
 # Clash Verge Rev 个人覆写
 
-[个人覆写.yaml](./个人覆写.yaml) 用于已有的 Mihomo 订阅。文件包含 18 个手动策略组、14 个远程规则集和 19 条分流规则。节点及连接凭据由原订阅提供。
+[personal-routing-override.yaml](./personal-routing-override.yaml) 用于已有的 Mihomo 订阅。文件包含 18 个手动策略组、14 个远程规则集和 19 条分流规则。节点及连接凭据由原订阅提供。
 
 ## 使用
 
