@@ -12,7 +12,7 @@ proxy-groups:
     include-all: true
     empty-fallback: REJECT
 
-  # 10 个服务组按个人框架排序。修改显示顺序不会改变下方 rules 的匹配优先级。
+  # 11 个服务组按个人框架排序。修改显示顺序不会改变下方 rules 的匹配优先级。
   - name: Bing
     icon: 'https://testingcf.jsdelivr.net/gh/lobehub/lobe-icons@master/packages/static-png/light/bing-color.png'
     type: select
@@ -22,6 +22,11 @@ proxy-groups:
     icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/OneDrive.png'
     type: select
     proxies: [DIRECT, 节点选择, 香港节点, 日本节点, 美国节点, 新加坡节点, 韩国节点, 台湾节点]
+
+  - name: GitHub
+    icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/GitHub.png'
+    type: select
+    proxies: [节点选择, DIRECT, 香港节点, 日本节点, 美国节点, 新加坡节点, 韩国节点, 台湾节点]
 
   - name: Microsoft
     icon: 'https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png'
@@ -197,6 +202,14 @@ rule-providers:
     path: ./ruleset/personal-manual/pm-google.mrs
     interval: 86400
 
+  pm-github:
+    type: http
+    behavior: domain
+    format: mrs
+    url: 'https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs'
+    path: ./ruleset/personal-manual/pm-github.mrs
+    interval: 86400
+
   pm-microsoft:
     type: http
     behavior: domain
@@ -251,8 +264,20 @@ rules:
   - RULE-SET,pm-steam-cn,SteamCN
   - RULE-SET,pm-steam,Steam
 
-  # Google 集合包含 YouTube，Microsoft 集合包含 GitHub。
+  # Google 集合包含 YouTube。
   - RULE-SET,pm-google,Google
+
+  # GitHub 集合也包含 npm。保留 npm 原来的 Microsoft 策略，Copilot 已优先匹配 AI。
+  - DOMAIN-SUFFIX,npmjs.org,Microsoft
+  - DOMAIN-SUFFIX,npmjs.com,Microsoft
+  - DOMAIN-SUFFIX,npm.community,Microsoft
+
+  # GitHub 先于 Microsoft。规则集尚未载入时，主站、下载和静态资源仍走 GitHub。
+  - RULE-SET,pm-github,GitHub
+  - DOMAIN-SUFFIX,github.com,GitHub
+  - DOMAIN-SUFFIX,githubusercontent.com,GitHub
+  - DOMAIN-SUFFIX,githubassets.com,GitHub
+
   - RULE-SET,pm-microsoft,Microsoft
   - RULE-SET,pm-apple,Apple
 

@@ -1,6 +1,6 @@
 # Clash Verge Rev 个人覆写
 
-[personal-routing-override.yaml](./personal-routing-override.yaml) 用于已有的 Mihomo 订阅。文件包含 18 个手动策略组、14 个远程规则集和 19 条分流规则。节点及连接凭据由原订阅提供。
+[personal-routing-override.yaml](./personal-routing-override.yaml) 用于已有的 Mihomo 订阅。文件包含 19 个手动策略组、15 个远程规则集和 26 条分流规则。节点及连接凭据由原订阅提供。
 
 ## 使用
 
@@ -14,10 +14,12 @@
 | 服务组 | 未保存选择时的首选项 |
 | --- | --- |
 | Bing、OneDrive、Microsoft、SteamCN、Apple | DIRECT |
-| OpenAI、Gemini、AI、Google、Steam | 节点选择 |
+| GitHub、OpenAI、Gemini、AI、Google、Steam | 节点选择 |
 | Final | 节点选择，可切换为 DIRECT |
 
-局域网优先直连。OpenAI、Gemini 优先于 AI，其他收录的 AI 服务包括 Claude 和 Copilot。Bing 和 OneDrive 优先于 Microsoft，SteamCN 优先于 Steam。未命中服务组的国内域名和国内 IP 直连，其余交给 Final。
+局域网优先直连。OpenAI、Gemini 优先于 AI，其他收录的 AI 服务包括 Claude 和 Copilot。Bing、OneDrive、GitHub 优先于 Microsoft，SteamCN 优先于 Steam。未命中服务组的国内域名和国内 IP 直连，其余交给 Final。
+
+GitHub 默认跟随「节点选择」，也可以单独指定地区。即使 GitHub 规则集尚未载入，`github.com`、`githubusercontent.com`、`githubassets.com` 及其子域名仍由本地规则分到 GitHub。AI 规则集收录的 GitHub Copilot 域名优先走 AI，npm 仍跟随 Microsoft。
 
 ## 策略组图标
 
