@@ -1,0 +1,26 @@
+# Clash Verge Rev 个人覆写
+
+[个人覆写.yaml](./个人覆写.yaml) 用于已有的 Mihomo 订阅。文件包含 18 个手动策略组、14 个远程规则集和 19 条分流规则。节点及连接凭据由原订阅提供。
+
+## 使用
+
+1. 在 Clash Verge Rev 的「订阅」页右键目标订阅，选择「扩展覆写配置」。如果已有自定义内容，先备份，避免重复定义同名字段。
+2. 粘贴 YAML 全文并保存，使用「规则」模式。覆写会替换原订阅的策略组及路由规则，保留节点，按名称合并远程规则集。
+3. 在「节点选择」中手动选好常用节点。可按服务切换到直连，或指定香港、日本、美国、新加坡、韩国、台湾中的一个地区组。使用同一地区组的服务共用该组当前选中的线路。
+4. 如需各组独立切换，在支持此选项的版本中关闭「设置 → 杂项设置 → 选择节点时联动代理组」。若此前保存过选择，请确认 Bing 仍选中 `DIRECT`。
+
+## 默认分流
+
+| 服务组 | 未保存选择时的首选项 |
+| --- | --- |
+| Bing、OneDrive、Microsoft、SteamCN、Apple | DIRECT |
+| OpenAI、Gemini、AI、Google、Steam | 节点选择 |
+| Final | 节点选择，可切换为 DIRECT |
+
+局域网优先直连。OpenAI、Gemini 优先于 AI，其他收录的 AI 服务包括 Claude 和 Copilot。Bing 和 OneDrive 优先于 Microsoft，SteamCN 优先于 Steam。未命中服务组的国内域名和国内 IP 直连，其余交给 Final。
+
+## 维护
+
+- 地区按节点名称匹配。若地区为空，支持 `empty-fallback` 的内核会使用 `REJECT`，可改用「节点选择」或调整对应的 `filter`。
+- [MetaCubeX 规则集](https://github.com/MetaCubeX/meta-rules-dat/tree/meta/geo) 由内核每 24 小时更新，缓存在 `./ruleset/personal-manual/`。此更新只针对远程规则集。修改仓库中的覆写文件后，需在客户端重新应用。
+- 保持仓库只存放覆写和说明。请勿提交订阅链接、代理节点凭据、客户端运行时配置或规则缓存。
