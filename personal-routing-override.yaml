@@ -119,170 +119,243 @@ proxy-groups:
     filter: '(?i)🇹🇼|[台臺][湾灣北中南]|新北|高雄|彰化|Taiwan|Taipei|(?<![a-z])(?:TW|TWN|TPE)(?![a-z])'
     empty-fallback: REJECT
 
-# MetaCubeX 远程规则集。每 24 小时更新，缓存放在单独的目录。
-# MRS 的 behavior 与源文件对应，geosite 用 domain，geoip 用 ipcidr。
+# 远程规则集均来自 blackmatrix7/ios_rule_script。每天更新，缓存与旧版 MRS 分开。
+# 普通混合规则用 classical。国内域名和 IP 分别用 domain 和 ipcidr。
 rule-providers:
-  pm-private:
+  pm-lan:
     type: http
-    behavior: domain
-    format: mrs
-    url: 'https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs'
-    path: ./ruleset/personal-manual/pm-private.mrs
-    interval: 86400
-
-  pm-private-ip:
-    type: http
-    behavior: ipcidr
-    format: mrs
-    url: 'https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs'
-    path: ./ruleset/personal-manual/pm-private-ip.mrs
-    interval: 86400
-
-  pm-openai:
-    type: http
-    behavior: domain
-    format: mrs
-    url: 'https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/openai.mrs'
-    path: ./ruleset/personal-manual/pm-openai.mrs
-    interval: 86400
-
-  pm-gemini:
-    type: http
-    behavior: domain
-    format: mrs
-    url: 'https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google-gemini.mrs'
-    path: ./ruleset/personal-manual/pm-gemini.mrs
-    interval: 86400
-
-  pm-ai:
-    type: http
-    behavior: domain
-    format: mrs
-    url: 'https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs'
-    path: ./ruleset/personal-manual/pm-ai.mrs
+    behavior: classical
+    format: yaml
+    url: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Lan/Lan.yaml'
+    path: ./ruleset/personal-blackmatrix7/Lan.yaml
     interval: 86400
 
   pm-bing:
     type: http
-    behavior: domain
-    format: mrs
-    url: 'https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/bing.mrs'
-    path: ./ruleset/personal-manual/pm-bing.mrs
+    behavior: classical
+    format: yaml
+    url: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Bing/Bing.yaml'
+    path: ./ruleset/personal-blackmatrix7/Bing.yaml
     interval: 86400
 
   pm-onedrive:
     type: http
-    behavior: domain
-    format: mrs
-    url: 'https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/onedrive.mrs'
-    path: ./ruleset/personal-manual/pm-onedrive.mrs
+    behavior: classical
+    format: yaml
+    url: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OneDrive/OneDrive.yaml'
+    path: ./ruleset/personal-blackmatrix7/OneDrive.yaml
     interval: 86400
 
-  pm-steam-cn:
+  pm-openai:
     type: http
-    behavior: domain
-    format: mrs
-    url: 'https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam@cn.mrs'
-    path: ./ruleset/personal-manual/pm-steam-cn.mrs
+    behavior: classical
+    format: yaml
+    url: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OpenAI/OpenAI.yaml'
+    path: ./ruleset/personal-blackmatrix7/OpenAI.yaml
     interval: 86400
 
-  pm-steam:
+  pm-gemini:
     type: http
-    behavior: domain
-    format: mrs
-    url: 'https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam.mrs'
-    path: ./ruleset/personal-manual/pm-steam.mrs
+    behavior: classical
+    format: yaml
+    url: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Gemini/Gemini.yaml'
+    path: ./ruleset/personal-blackmatrix7/Gemini.yaml
     interval: 86400
 
-  pm-google:
+  pm-anthropic:
     type: http
-    behavior: domain
-    format: mrs
-    url: 'https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs'
-    path: ./ruleset/personal-manual/pm-google.mrs
+    behavior: classical
+    format: yaml
+    url: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Anthropic/Anthropic.yaml'
+    path: ./ruleset/personal-blackmatrix7/Anthropic.yaml
+    interval: 86400
+
+  pm-copilot:
+    type: http
+    behavior: classical
+    format: yaml
+    url: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Copilot/Copilot.yaml'
+    path: ./ruleset/personal-blackmatrix7/Copilot.yaml
+    interval: 86400
+
+  pm-npm:
+    type: http
+    behavior: classical
+    format: yaml
+    url: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Npmjs/Npmjs.yaml'
+    path: ./ruleset/personal-blackmatrix7/Npmjs.yaml
     interval: 86400
 
   pm-github:
     type: http
-    behavior: domain
-    format: mrs
-    url: 'https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs'
-    path: ./ruleset/personal-manual/pm-github.mrs
+    behavior: classical
+    format: yaml
+    url: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GitHub/GitHub.yaml'
+    path: ./ruleset/personal-blackmatrix7/GitHub.yaml
+    interval: 86400
+
+  pm-steam-cn:
+    type: http
+    behavior: classical
+    format: yaml
+    url: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/SteamCN/SteamCN.yaml'
+    path: ./ruleset/personal-blackmatrix7/SteamCN.yaml
+    interval: 86400
+
+  pm-steam:
+    type: http
+    behavior: classical
+    format: yaml
+    url: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Steam/Steam.yaml'
+    path: ./ruleset/personal-blackmatrix7/Steam.yaml
+    interval: 86400
+
+  pm-youtube:
+    type: http
+    behavior: classical
+    format: yaml
+    url: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/YouTube/YouTube.yaml'
+    path: ./ruleset/personal-blackmatrix7/YouTube.yaml
+    interval: 86400
+
+  pm-google:
+    type: http
+    behavior: classical
+    format: yaml
+    url: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Google/Google.yaml'
+    path: ./ruleset/personal-blackmatrix7/Google.yaml
     interval: 86400
 
   pm-microsoft:
     type: http
-    behavior: domain
-    format: mrs
-    url: 'https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs'
-    path: ./ruleset/personal-manual/pm-microsoft.mrs
+    behavior: classical
+    format: yaml
+    url: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Microsoft/Microsoft.yaml'
+    path: ./ruleset/personal-blackmatrix7/Microsoft.yaml
     interval: 86400
 
   pm-apple:
     type: http
-    behavior: domain
-    format: mrs
-    url: 'https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs'
-    path: ./ruleset/personal-manual/pm-apple.mrs
+    behavior: classical
+    format: yaml
+    url: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Apple/Apple_Classical.yaml'
+    path: ./ruleset/personal-blackmatrix7/Apple_Classical.yaml
     interval: 86400
 
   pm-cn:
     type: http
     behavior: domain
-    format: mrs
-    url: 'https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs'
-    path: ./ruleset/personal-manual/pm-cn.mrs
+    format: yaml
+    url: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaMax/ChinaMax_Domain.yaml'
+    path: ./ruleset/personal-blackmatrix7/ChinaMax_Domain.yaml
     interval: 86400
 
   pm-cn-ip:
     type: http
     behavior: ipcidr
-    format: mrs
-    url: 'https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs'
-    path: ./ruleset/personal-manual/pm-cn-ip.mrs
+    format: yaml
+    url: 'https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaIPs/ChinaIPs_IP.yaml'
+    path: ./ruleset/personal-blackmatrix7/ChinaIPs_IP.yaml
     interval: 86400
 
-# 自上而下，先命中的规则生效。
+# 从上往下匹配。混合规则集使用 no-resolve，避免提前解析每个域名。
 rules:
-  # 局域网域名和已知私有 IP 先直连。此处不主动解析域名。
-  - RULE-SET,pm-private,DIRECT
-  - RULE-SET,pm-private-ip,DIRECT,no-resolve
+  # 局域网。最后还会检查解析出来的内网 IP。
+  - DOMAIN-SUFFIX,localhost,DIRECT
+  - DOMAIN-SUFFIX,local,DIRECT
+  - DOMAIN-SUFFIX,lan,DIRECT
+  - RULE-SET,pm-lan,DIRECT,no-resolve
 
-  # 独立的 AI 服务先匹配，其他收录的 AI 服务（含 Claude、Copilot）进入 AI。
-  - RULE-SET,pm-openai,OpenAI
-  - RULE-SET,pm-gemini,Gemini
-  - RULE-SET,pm-ai,AI
-
-  # Bing 和 OneDrive 先于 Microsoft。补充 OneDrive 的短链接域名。
+  # Copilot 规则集也收录了 www.bing.com，普通必应搜索优先交给 Bing。
   - RULE-SET,pm-bing,Bing
   - DOMAIN-SUFFIX,1drv.ms,OneDrive
   - RULE-SET,pm-onedrive,OneDrive
 
-  # 国内 Steam 服务及已知国内下载域名先匹配，其他 Steam 域名交给 Steam。
-  - DOMAIN,dl.steam.ksyna.com,SteamCN
-  - DOMAIN,steampipe.steamcontent.tnkjmec.com,SteamCN
-  - RULE-SET,pm-steam-cn,SteamCN
-  - RULE-SET,pm-steam,Steam
+  # 两个独立的 AI 服务先匹配。补充新域名、AI Studio 和 NotebookLM。
+  - DOMAIN-SUFFIX,chat.com,OpenAI
+  - DOMAIN-SUFFIX,sora.com,OpenAI
+  - DOMAIN-SUFFIX,searchgpt.com,OpenAI
+  - RULE-SET,pm-openai,OpenAI,no-resolve
+  - DOMAIN-SUFFIX,gemini.google,Gemini
+  - DOMAIN-SUFFIX,gemini.gstatic.com,Gemini
+  - DOMAIN-SUFFIX,aistudio.google.com,Gemini
+  - DOMAIN-SUFFIX,ai.studio,Gemini
+  - DOMAIN-SUFFIX,notebooklm.google.com,Gemini
+  - DOMAIN-SUFFIX,notebooklm.google,Gemini
+  - DOMAIN,notebooklm-pa.googleapis.com,Gemini
+  - DOMAIN,notebooklm.googleapis.com,Gemini
+  - RULE-SET,pm-gemini,Gemini
 
-  # Google 集合包含 YouTube。
-  - RULE-SET,pm-google,Google
+  # 通用 AI。GitHub Copilot 先于 GitHub，微软 Copilot 先于 Microsoft。
+  - RULE-SET,pm-anthropic,AI
+  - DOMAIN-SUFFIX,claude.com,AI
+  - DOMAIN-SUFFIX,claudeusercontent.com,AI
+  - DOMAIN-SUFFIX,claude.app,AI
+  - DOMAIN-SUFFIX,copilot.com,AI
+  - DOMAIN-SUFFIX,copilot.microsoft.com,AI
+  - DOMAIN-SUFFIX,copilot.cloud.microsoft,AI
+  - DOMAIN-SUFFIX,githubcopilot.com,AI
+  - DOMAIN,copilot-proxy.githubusercontent.com,AI
+  - DOMAIN,copilot-telemetry.githubusercontent.com,AI
+  - DOMAIN,copilot-telemetry-service.githubusercontent.com,AI
+  - DOMAIN,copilot-workspace.githubnext.com,AI
+  - RULE-SET,pm-copilot,AI,no-resolve
+  - DOMAIN-SUFFIX,grok.com,AI
+  - DOMAIN-SUFFIX,grok.x.com,AI
+  - DOMAIN-SUFFIX,x.ai,AI
+  - DOMAIN-SUFFIX,perplexity.ai,AI
+  - DOMAIN-SUFFIX,perplexity.com,AI
+  - DOMAIN-SUFFIX,pplx.ai,AI
+  - DOMAIN-SUFFIX,poe.com,AI
+  - DOMAIN-SUFFIX,poecdn.net,AI
+  - DOMAIN-SUFFIX,cursor.com,AI
+  - DOMAIN-SUFFIX,cursor.sh,AI
+  - DOMAIN-SUFFIX,cursorapi.com,AI
+  - DOMAIN-SUFFIX,huggingface.co,AI
+  - DOMAIN-SUFFIX,hf.co,AI
+  - DOMAIN-SUFFIX,openrouter.ai,AI
+  - DOMAIN-SUFFIX,midjourney.com,AI
+  - DOMAIN-SUFFIX,mistral.ai,AI
 
-  # GitHub 集合也包含 npm。保留 npm 原来的 Microsoft 策略，Copilot 已优先匹配 AI。
-  - DOMAIN-SUFFIX,npmjs.org,Microsoft
-  - DOMAIN-SUFFIX,npmjs.com,Microsoft
-  - DOMAIN-SUFFIX,npm.community,Microsoft
-
-  # GitHub 先于 Microsoft。规则集尚未载入时，主站、下载和静态资源仍走 GitHub。
+  # npm 仍跟随 Microsoft。GitHub 主站、下载和静态资源保留本地兜底。
+  - RULE-SET,pm-npm,Microsoft
   - RULE-SET,pm-github,GitHub
   - DOMAIN-SUFFIX,github.com,GitHub
   - DOMAIN-SUFFIX,githubusercontent.com,GitHub
   - DOMAIN-SUFFIX,githubassets.com,GitHub
+  - DOMAIN-SUFFIX,ghe.com,GitHub
+  - DOMAIN-SUFFIX,gh.io,GitHub
 
+  # 上游 SteamCN 也包括连接管理服务器和社区用户内容，先把它们交给 Steam。
+  - DOMAIN-SUFFIX,cm.steampowered.com,Steam
+  - DOMAIN-SUFFIX,steamserver.net,Steam
+  - DOMAIN-SUFFIX,steamusercontent.com,Steam
+
+  # 游戏下载和更新优先走 SteamCN。只匹配专用更新域名，保留商店和社区的静态资源。
+  - RULE-SET,pm-steam-cn,SteamCN
+  # 如果 SteamCN 规则集暂时不可用，常见的内容下载域名仍能匹配。
+  - DOMAIN-SUFFIX,steamcontent.com,SteamCN
+  - DOMAIN-SUFFIX,steamcontent.tnkjmec.com,SteamCN
+  - DOMAIN,dl.steam.ksyna.com,SteamCN
+  - DOMAIN,steampipe.akamaized.net,SteamCN
+  - DOMAIN,steampipe-kr.akamaized.net,SteamCN
+  - DOMAIN,steampipe-partner.akamaized.net,SteamCN
+  - DOMAIN,steam.eca.qtlglb.com,SteamCN
+  - DOMAIN,steam.naeu.qtlglb.com,SteamCN
+  - DOMAIN,steam.ru.qtlglb.com,SteamCN
+  - DOMAIN,edge.steam-dns.top.comcast.net,SteamCN
+  - DOMAIN-SUFFIX,client-update.queniuqe.com,SteamCN
+  - DOMAIN-REGEX,^client-update(\.[a-z0-9-]+)*\.steamstatic\.com$,SteamCN
+  - RULE-SET,pm-steam,Steam,no-resolve
+
+  # YouTube 继续使用 Google 组。Apple 使用包含域名的完整版本。
+  - RULE-SET,pm-youtube,Google,no-resolve
+  - RULE-SET,pm-google,Google,no-resolve
   - RULE-SET,pm-microsoft,Microsoft
-  - RULE-SET,pm-apple,Apple
+  - RULE-SET,pm-apple,Apple,no-resolve
 
-  # 仅处理未命中服务的流量。允许解析未知域名，以判断是否为国内或内网 IP。
+  # 未命中前述服务时，国内域名、国内 IP 和解析出的局域网 IP 直连。
   - RULE-SET,pm-cn,DIRECT
   - RULE-SET,pm-cn-ip,DIRECT
-  - RULE-SET,pm-private-ip,DIRECT,no-resolve
+  - RULE-SET,pm-lan,DIRECT
   - MATCH,Final
